@@ -39,7 +39,14 @@ class RefreshContract(unittest.TestCase):
         self.assertIn('php83-common', packages)
         self.assertIn('zlib', packages)
         self.assertRegex(packages['php83'], r'^8\.3\.\d+-r\d+$')
-        self.assertIn('branch=v3.24&components=main,community&arch=x86_64', registry)
+        self.assertIn('branch=v3.25&components=main,community&arch=x86_64', registry)
+
+    def test_containerfile_writes_repositories_from_the_tracked_registry(self):
+        # Alpine 3.25 images ship cdn.alpinelinux.org/<branch>; verify-apk.sh expects dl-cdn.
+        recipe = (ROOT / 'runtime/Containerfile').read_text()
+        self.assertIn('/usr/local/share/organizr/apk-refresh.txt', recipe)
+        self.assertIn('https://dl-cdn.alpinelinux.org/alpine/${branch}/main', recipe)
+        self.assertIn('> /etc/apk/repositories', recipe)
 
     def test_unchanged_inventory_is_idempotent(self):
         m = self.load()
