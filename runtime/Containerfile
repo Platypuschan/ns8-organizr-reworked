@@ -11,7 +11,7 @@
 #
 # Any change in this directory produces a new image tag, see build-images.sh.
 
-FROM docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 ENV TZ=Etc/UTC \
     HOME=/root \
@@ -25,7 +25,13 @@ ENV TZ=Etc/UTC \
 # is unchanged. This inventory is deliberately not a full package lockfile.
 COPY apk-refresh.txt verify-apk.sh /usr/local/share/organizr/
 
+# Alpine 3.25 images ship cdn.alpinelinux.org/<branch> repositories; the tracked
+# registry (apk-refresh.txt header) and verify-apk.sh use dl-cdn.alpinelinux.org/alpine.
+# Write the repositories from that single source so the build, Renovate and the
+# verifier always look at the same branch.
 RUN set -eux; \
+    branch="$(head -n 1 /usr/local/share/organizr/apk-refresh.txt | sed 's/.*branch=\([^&]*\).*/\1/')"; \
+    printf '%s\n' "https://dl-cdn.alpinelinux.org/alpine/${branch}/main" "https://dl-cdn.alpinelinux.org/alpine/${branch}/community" > /etc/apk/repositories; \
     apk update; \
     apk upgrade --no-cache; \
     apk add --no-cache \
