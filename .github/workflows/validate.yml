@@ -114,7 +114,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       IBM_TELEMETRY_DISABLED: "true"
-      NS8_CORE_IMAGE: ghcr.io/nethserver/core:latest@sha256:a69fe55f2a793c3b354d81a0dd220a4ac3b715db55acb90a8b81084a1a8d88cf
+      NS8_CORE_IMAGE: ghcr.io/nethserver/core:latest@sha256:d0f6f9b7fea32e29b2b46cff0bb6a9e5e8bffa11b9820d721b1abc3b3492d8df
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -125,7 +125,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: "24.22.3"
+          node-version: "24.24.0"
           cache: yarn
           cache-dependency-path: ui/yarn.lock
 
