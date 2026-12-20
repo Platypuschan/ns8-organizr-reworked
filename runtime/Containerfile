@@ -25,7 +25,13 @@ ENV TZ=Etc/UTC \
 # is unchanged. This inventory is deliberately not a full package lockfile.
 COPY apk-refresh.txt verify-apk.sh /usr/local/share/organizr/
 
+# Alpine 3.25 images ship cdn.alpinelinux.org/<branch> repositories; the tracked
+# registry (apk-refresh.txt header) and verify-apk.sh use dl-cdn.alpinelinux.org/alpine.
+# Write the repositories from that single source so the build, Renovate and the
+# verifier always look at the same branch.
 RUN set -eux; \
+    branch="$(head -n 1 /usr/local/share/organizr/apk-refresh.txt | sed 's/.*branch=\([^&]*\).*/\1/')"; \
+    printf '%s\n' "https://dl-cdn.alpinelinux.org/alpine/${branch}/main" "https://dl-cdn.alpinelinux.org/alpine/${branch}/community" > /etc/apk/repositories; \
     apk update; \
     apk upgrade --no-cache; \
     apk add --no-cache \
