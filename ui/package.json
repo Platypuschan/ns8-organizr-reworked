@@ -43,8 +43,8 @@
     "vue-eslint-parser": "^10.4.2"
   },
   "resolutions": {
-    "eslint/minimatch": "11.0.21",
-    "@eslint/config-array/minimatch": "11.0.21"
+    "eslint/minimatch": "11.0.22",
+    "@eslint/config-array/minimatch": "11.0.22"
   },
   "packageManager": "yarn@4.19.0"
 }
